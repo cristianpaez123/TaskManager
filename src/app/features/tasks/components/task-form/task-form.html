@@ -1,0 +1,42 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="card">
+  <h2>{{ editingId ? 'Editar tarea' : 'Crear tarea' }}</h2>
+
+  <label>Título *</label>
+  <input formControlName="title" />
+  <small class="error" *ngIf="f['title'].touched && f['title'].errors?.['required']">
+    El título es obligatorio.
+  </small>
+  <small class="error" *ngIf="f['title'].touched && f['title'].errors?.['minlength']">
+    Mínimo 3 caracteres.
+  </small>
+
+  <label>Descripción</label>
+  <textarea rows="4" formControlName="description"></textarea>
+
+  <label>Fecha límite *</label>
+  <input type="date" formControlName="deadline" />
+  <small class="error" *ngIf="f['deadline'].touched && f['deadline'].errors?.['required']">
+    La fecha límite es obligatoria.
+  </small>
+
+  <div class="grid">
+    <div>
+      <label>Prioridad *</label>
+      <select formControlName="priority">
+        <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Estado *</label>
+      <select formControlName="status">
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit" [disabled]="form.invalid">Guardar</button>
+    <button type="button" (click)="cancel()">Cancelar</button>
+  </div>
+</form>

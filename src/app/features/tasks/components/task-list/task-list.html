@@ -1,0 +1,48 @@
+<section class="toolbar">
+  <input type="text" placeholder="Buscar por título o descripción" [(ngModel)]="search" />
+
+  <select [(ngModel)]="filterStatus">
+    <option value="all">Todos los estados</option>
+    <option value="pendiente">Pendiente</option>
+    <option value="completada">Completada</option>
+  </select>
+
+  <select [(ngModel)]="filterPriority">
+    <option value="all">Todas las prioridades</option>
+    <option value="baja">Baja</option>
+    <option value="media">Media</option>
+    <option value="alta">Alta</option>
+  </select>
+
+  <button (click)="goToCreate()">+ Nueva tarea</button>
+</section>
+
+<ul class="task-list" *ngIf="filteredTasks().length; else empty">
+  <li *ngFor="let t of filteredTasks()" class="task-item" [class.done]="t.status === 'completada'">
+    <div class="task-head">
+      <h3>{{ t.title }}</h3>
+      <div class="badges">
+        <span class="badge priority {{t.priority}}">{{ t.priority }}</span>
+        <span class="badge status {{t.status}}">{{ t.status }}</span>
+      </div>
+    </div>
+
+    <p class="desc">{{ t.description }}</p>
+
+    <div class="meta">
+      <span>Fecha límite: {{ t.deadline }}</span>
+    </div>
+
+    <div class="actions">
+      <button (click)="editTask(t)">Editar</button>
+      <button class="danger" (click)="confirmDelete(t)">Eliminar</button>
+    </div>
+  </li>
+</ul>
+
+<ng-template #empty>
+  <div class="empty">
+    <p>No hay tareas. Crea la primera 👇</p>
+    <button (click)="goToCreate()">Crear tarea</button>
+  </div>
+</ng-template>
