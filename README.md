@@ -1,59 +1,34 @@
-# TaskManager
+# 🛒 Aplicación de Búsqueda y Visualización de Productos
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
+Aplicación web desarrollada en Angular 17 para la gestión de tareas. Permite crear, editar, eliminar y filtrar tareas según estado y prioridad, con formularios reactivos y arquitectura modular siguiendo buenas prácticas. **Clean Architecture**.
 
-## Development server
+---
 
-To start a local development server, run:
+### 🚀 Características
 
-```bash
-ng serve
-```
+✅ Listado de tareas con título, descripción, fecha límite, prioridad y estado.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+✅ Creación y edición de tareas usando Reactive Forms.
 
-## Code scaffolding
+✅ Filtros dinámicos por estado, prioridad y búsqueda por texto.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+✅ Gestión centralizada de estado con un TaskStore.
 
-```bash
-ng generate component component-name
-```
+✅ Arquitectura modular, limpia y escalable (principios SOLID y DRY).
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+✅ Estilos en SCSS, sin frameworks externos.
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+### 🏗️ Stack Tecnológico y Dependencias
 
-To build the project run:
+| Categoría                | Tecnologías / Librerías                                                                                           |
+|--------------------------|------------------------------------------------------------------------------------------------------------------|
+| Lenguaje                 | TypeScript (estricto)                                                                                      |
+| Arquitectura             | Clean Architecture + Componentes Standalone + Reactive State Management                                    |
+|Gestión de Estado         | Angular Signals, Stores (task.store.ts)                                                                  |
+| UI / Layout              | Angular Templates (HTML), SCSS modular, Componentes reutilizables                                       |
+| Buenas prácticas         | DRY, SOLID, modularización por features (features/tasks), separación de capas (Domain, Application, UI, Infrastructure)                                                                                     |
+| Framework                 |   Angular 17 (standalone components, Angular Signals)                                                                 |
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
